@@ -1,6 +1,8 @@
 <?php
 // Run with: php tests/run.php
 declare(strict_types=1);
+use NityanandDev\ApiCache;
+
 require __DIR__ . '/../src/ApiCache.php';
 ini_set('error_log', '/dev/null');
 
@@ -32,7 +34,7 @@ file_put_contents($dir . '/' . hash('sha256', 'b') . '.json', '{broken');
 check('a damaged file is ignored', $cache->get('b', 60, fn () => 5)['data'] === 5);
 
 $log = $dir . '/calls.log';
-$worker = 'require ' . var_export(__DIR__ . '/../src/ApiCache.php', true) . '; $c = new ApiCache(' . var_export($dir, true) . ');'
+$worker = 'require ' . var_export(__DIR__ . '/../src/ApiCache.php', true) . '; $c = new \\NityanandDev\\ApiCache(' . var_export($dir, true) . ');'
     . ' echo $c->get("busy", 60, function () { file_put_contents(' . var_export($log, true) . ', "x", FILE_APPEND); usleep(300000); return "value"; })["data"];';
 $running = [];
 for ($i = 0; $i < 10; $i++) { $running[] = popen(escapeshellarg(PHP_BINARY) . ' -r ' . escapeshellarg($worker), 'r'); }

@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+namespace NityanandDev;
+
 /**
  * Small file cache for slow or rate-limited APIs.
  *
@@ -16,7 +18,7 @@ final class ApiCache
     public function __construct(string $dir, private int $maxStale = 86400)
     {
         if (!is_dir($dir) && !@mkdir($dir, 0700, true) && !is_dir($dir)) {
-            throw new RuntimeException("Cannot create cache folder: $dir");
+            throw new \RuntimeException("Cannot create cache folder: $dir");
         }
         $this->dir = rtrim($dir, '/\\');
     }
@@ -35,7 +37,7 @@ final class ApiCache
 
         $lock = fopen($file . '.lock', 'c');
         if ($lock === false) {
-            throw new RuntimeException('Cannot open the cache lock file');
+            throw new \RuntimeException('Cannot open the cache lock file');
         }
 
         try {
@@ -54,7 +56,7 @@ final class ApiCache
                 $new = ['time' => time(), 'data' => $fetch()];
                 $this->write($file, $new);
                 return $this->result($new, false);
-            } catch (Throwable $error) {
+            } catch (\Throwable $error) {
                 if ($saved && $this->age($saved) < $ttl + $this->maxStale) {
                     error_log('ApiCache: using the old copy. ' . $error->getMessage());
                     return $this->result($saved, true);
@@ -80,7 +82,7 @@ final class ApiCache
         $json = json_encode($saved, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION);
         if (file_put_contents($temp, $json) === false || !rename($temp, $file)) {
             @unlink($temp);
-            throw new RuntimeException('Cannot write the cache file');
+            throw new \RuntimeException('Cannot write the cache file');
         }
     }
 

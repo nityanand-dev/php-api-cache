@@ -1,0 +1,33 @@
+{
+    "name": "nityanand-dev/php-api-cache",
+    "description": "Small PHP file cache for slow or rate-limited APIs, with a safe fallback when the API fails.",
+    "type": "library",
+    "keywords": [
+        "cache",
+        "api",
+        "file-cache",
+        "rate-limit",
+        "php"
+    ],
+    "homepage": "https://github.com/nityanand-dev/php-api-cache",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Nityanand",
+            "homepage": "https://nityanand.dev/",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": ">=8.0",
+        "ext-json": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "NityanandDev\\": "src/"
+        }
+    },
+    "scripts": {
+        "test": "php tests/run.php"
+    }
+}

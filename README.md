@@ -1,6 +1,6 @@
 # php-api-cache
 
-A small file cache for slow or rate-limited APIs. One PHP file, with no database, Redis or Composer needed.
+A small file cache for slow or rate-limited APIs. One PHP file, with no database or Redis needed.
 
 Use it for gold rates, currency rates, weather, or anything that does not need a new API call for every visitor.
 
@@ -15,6 +15,8 @@ Use it for gold rates, currency rates, weather, or anything that does not need a
 Needs PHP 8.0 or newer. Copy `src/ApiCache.php` to your project.
 
 ```php
+use NityanandDev\ApiCache;
+
 require 'src/ApiCache.php';
 
 $cache = new ApiCache('/home/me/cache');

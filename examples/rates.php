@@ -1,6 +1,8 @@
 <?php
 // Returns a rate as JSON. Replace $url with your own API.
 declare(strict_types=1);
+use NityanandDev\ApiCache;
+
 require __DIR__ . '/../src/ApiCache.php';
 
 $url = 'https://api.example.com/rates';
