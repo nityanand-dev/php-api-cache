@@ -12,12 +12,16 @@ Use it for gold rates, currency rates, weather, or anything that does not need a
 
 ## Use it
 
-Needs PHP 8.0 or newer. Copy `src/ApiCache.php` to your project.
+Needs PHP 8.0 or newer. Install it with Composer, or copy `src/ApiCache.php` to your project.
+
+```
+composer require nityanand-dev/php-api-cache
+```
 
 ```php
 use NityanandDev\ApiCache;
 
-require 'src/ApiCache.php';
+require 'vendor/autoload.php'; // or 'src/ApiCache.php' if you copied the file
 
 $cache = new ApiCache('/home/me/cache');
 
